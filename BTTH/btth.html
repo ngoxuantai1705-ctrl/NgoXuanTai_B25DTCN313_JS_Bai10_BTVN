@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let squad = [
+
+    { id: 1, name: "Nguyen Van A", goals: 10, position: "FW" },
+
+    { id: 2, name: "Tran Van B", goals: 5,  position: "MF" },
+
+    { id: 3, name: "Le Van C",   goals: 0,  position: "DF" },
+
+    { id: 4, name: "Pham Van D", goals: 12, position: "FW" },
+
+    { id: 5, name: "Dang Van E", goals: 0,  position: "GK" }
+
+];
+  //code ham 1 
+   const listSquad = () =>{
+     squad.forEach(player =>{
+      console.log(`Ma${player.id} - ${player.name}${player.position} : ${player.goals} ban`);
+    });
+   };
+
+   //code ham 2
+    const addPlayer =()=>{
+        let name = prompt("Nhap ten cau thu muon them");
+        let goal = Number(prompt("Nhap so ban thang"));
+        let position = prompt("Nhap vi tri cau thu vao");
+    
+         let id = squad.length + 1;
+
+         let newSquad={
+            id:id,
+            name:name,
+            goals:goal,
+            position:position,
+         };
+         squad.push(newSquad);
+         console.log("them cau thu thanh cong");
+        };
+
+        
+    
+let choice;
+ const displayMenu = () => {
+     choice = +prompt(`
+--- FOOTBALL MANAGER PRO ---
+
+1. Xem đội hình
+
+2. Thêm cầu thủ
+
+3. Tìm kiếm (theo ID)
+
+4. Cập nhật bàn thắng
+
+5. Xóa cầu thủ (Chuyển nhượng)
+
+0. Thoát`);
+};
+
+
+do {
+     displayMenu();   
+
+    switch(choice){
+        case 1: 
+            listSquad();
+            break;
+
+        case 2:
+            addPlayer();
+            break;
+        case 0: 
+            console.log("Thoat chuong trinh");
+            break;
+
+        default: 
+            console.log("Lua chon khong hop le");
+            break;
+    }
+
+} while(choice != 0);
+   
+    </script>
+</body>
+</html>

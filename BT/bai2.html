@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const player = {
+    name: "De Bruyne",
+    position: "Midfielder",
+    goals: 8,
+    assists: 25,
+    matchesPlayed: 35
+};
+
+const addperformanceScore = (player) => {
+    let performan = (player.goals + player.assists) / player.matchesPlayed;
+   let result = Number(performan.toFixed(2));
+    player.performancePerMatch = result;
+    player.isKeyPlayer = performan >= 1.0;
+    console.log(player);
+};
+
+addperformanceScore(player);
+    </script>
+</body>
+</html>
